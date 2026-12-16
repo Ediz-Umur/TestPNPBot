@@ -176,6 +176,61 @@ public class Constants{
         public static final double kPivotRotationPerDegrees = 1; // Rotation/Degrees | How many degrees the pivot rotates when the motor does 1 full rotation  //TODO
         public static final double kExtensionRotationPerMeters = 1; //Rotation/Meters | How many meters the extension arm extends when the motor does 1 full rotation  //TODO
         public static final double kWristRotationPerDegrees = 1; // Rotation/Degrees | How many degrees the wrist rotates when the motor does 1 full rotation  //TODO
+    }
 
+    public class sEndEffector{
+        //IDs
+        public static final int dAlgaeRoller = 30;
+        public static final int dLeftRoller = 31;
+        public static final int dRightRoller = 32;
+
+        public static final int dTopCANRange = 33;
+        public static final int dLeftCANRange = 34;
+        public static final int dRightCANRange = 35;
+        public static final int dBottomCANRange = 36;
+
+        //PID Gains
+        public static final double pAlgaeS = 0; //TODO
+        public static final double pAlgaeA = 0; //TODO
+        public static final double pAlgaeV = 0; //TODO
+        public static final double pAlgaeG = 0; //TODO
+        public static final double pAlgaeP = 1; //TODO
+        public static final double pAlgaeI = 0; //TODO
+        public static final double pAlgaeD = 0; //TODO
+
+        public static final double pRollerS = 0; //TODO
+        public static final double pRollerA = 0; //TODO 
+        public static final double pRollerV = 0; //TODO
+        public static final double pRollerG = 0; //TODO
+        public static final double pRollerP = 1; //TODO
+        public static final double pRollerI = 0; //TODO
+        public static final double pRollerD = 0; //TODO
+
+        //Motor Configs
+        public static final double cRollerGR = 10.5;
+        public static final double cAlgaeGR = 3.5;
+
+        public static final double cRollerStatorCL = 50; //TODO
+        public static final double cAlgaeStatorCL = 50; //TODO
+
+        //CANRange Configs
+        public static final double rLRMinimumStrength = 2000; //Signal Strength | The minimum signal accepted from a CANRange to be considered a real value //TODO
+        public static final double rLRDistanceThreshold = 0.5; //Meters | The threshold for detection, any detection below this number is a candidate for a detection trigger. //TODO
+
+        public static final double rTBMinimumStrength = 2000; //Signal Strength | The minimum signal accepted from a CANRange to be considered a real value //TODO
+        public static final double rTBDistanceThreshold = 0.5; //Meters | The threshold for detection, any detection below this number is a candidate for a detection trigger. //TODO
+
+        //Tolerances
+        public static final double tRollerPosition = 0.1; //Meters //TODO
+        public static final double tAlgaePosition = 0.1; //Meters //TODO
+
+        //Goals
+        public static final double gRollerIntake = 0.5; //Meters //TODO
+        public static final double gAlgaeIntake = 0.5; //Meters //TODO
+
+        //Misc
+        public static final double kRollerRotationPerMeters = 1; //Rotation/Meters | Howmany meters the surface of the wheel travels when the motor does 1 full rotation. //TODO
+        public static final double kAlgaeRotationPerMeters = 1; //Rotation/Meters | Howmany meters the surface of the wheel travels when the motor does 1 full rotation. //TODO
+        
     }
 }

@@ -60,7 +60,6 @@ public class Elevator extends SubsystemBase{
         m_WristPID.kD = Constants.sElevator.pWristD;
 
         //MotionMagic Gains
-
         m_PivotMM.MotionMagicCruiseVelocity = Constants.sElevator.mmPivotCruise;
         m_PivotMM.MotionMagicExpo_kA = Constants.sElevator.mmPivotkA;
         m_PivotMM.MotionMagicExpo_kV = Constants.sElevator.mmPivotkV;
