@@ -100,7 +100,7 @@ public class Elevator extends SubsystemBase{
     }
 
     //Returns DEGREES
-    public double GetPivotRotation(){
+    public double getPivotRotation(){
         return m_PivotLeader.getPosition().getValueAsDouble() / Constants.sElevator.kPivotRotationPerDegrees;
     }
 
@@ -112,5 +112,19 @@ public class Elevator extends SubsystemBase{
     //Returns DEGREES
     public double getWristRotation(){
         return m_Wrist.getPosition().getValueAsDouble() / Constants.sElevator.kWristRotationPerDegrees;
+    }
+
+    public void stopPivot(){
+        m_PivotLeader.stopMotor();
+        m_PivotFollower.stopMotor();
+    }
+
+    public void stopExtension(){
+        m_ExtensionLeader.stopMotor();
+        m_ExtensionFollower.stopMotor();
+    }
+
+    public void stopWrist(){
+        m_Wrist.stopMotor();
     }
 }

@@ -1,5 +1,8 @@
 package frc.robot;
 
+import frc.robot.subsystems.Elevator;
+import frc.robot.subsystems.Intake;
+
 /*
      * Rules & Syntax for the Constants Folder
      *
@@ -87,6 +90,10 @@ package frc.robot;
 */
 
 public class Constants{
+
+    public static final Elevator elevator = new Elevator();
+    public static final Intake intake = new Intake();
+
     public class sElevator{
         //IDs
         public static final int dPivotLeader = 20;
@@ -178,7 +185,7 @@ public class Constants{
         public static final double kWristRotationPerDegrees = 1; // Rotation/Degrees | How many degrees the wrist rotates when the motor does 1 full rotation  //TODO
     }
 
-    public class sEndEffector{
+    public class sIntake{
         //IDs
         public static final int dAlgaeRoller = 30;
         public static final int dLeftRoller = 31;
@@ -225,12 +232,11 @@ public class Constants{
         public static final double tAlgaePosition = 0.1; //Meters //TODO
 
         //Goals
-        public static final double gRollerIntake = 0.5; //Meters //TODO
-        public static final double gAlgaeIntake = 0.5; //Meters //TODO
+        public static final double gRollerVelocity = 5; //Meters //TODO
+        public static final double gAlgaeVelocity = 5; //Meters //TODO
 
         //Misc
-        public static final double kRollerRotationPerMeters = 1; //Rotation/Meters | Howmany meters the surface of the wheel travels when the motor does 1 full rotation. //TODO
-        public static final double kAlgaeRotationPerMeters = 1; //Rotation/Meters | Howmany meters the surface of the wheel travels when the motor does 1 full rotation. //TODO
-        
+
+
     }
 }
