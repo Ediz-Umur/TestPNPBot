@@ -1,7 +1,9 @@
 package frc.robot;
 
-import frc.robot.subsystems.Elevator;
-import frc.robot.subsystems.Intake;
+import edu.wpi.first.math.util.Units;
+import edu.wpi.first.units.Unit;
+import frc.robot.subsystems.Arm;
+import frc.robot.subsystems.EndEffector;
 
 /*
      * Rules & Syntax for the Constants Folder
@@ -91,15 +93,15 @@ import frc.robot.subsystems.Intake;
 
 public class Constants{
 
-    public static final Elevator elevator = new Elevator();
-    public static final Intake intake = new Intake();
+    public static final Arm arm = new Arm();
+    public static final EndEffector endEffector = new EndEffector();
 
-    public class sElevator{
+    public class sArm{
         //IDs
         public static final int dPivotLeader = 20;
         public static final int dPivotFollower = 21;        
-        public static final int dExtensionLeader = 22;
-        public static final int dExtensionFollower = 23;
+        public static final int dElevatorLeader = 22;
+        public static final int dElevatorFollower = 23;
         public static final int dWrist = 24;
 
         //PID
@@ -111,13 +113,13 @@ public class Constants{
         public static final double pPivotI = 0; //TODO
         public static final double pPivotD = 0; //TODO
 
-        public static final double pExtensionS = 0; //TODO
-        public static final double pExtensionA = 0; //TODO
-        public static final double pExtensionV = 0; //TODO
-        public static final double pExtensionG = 0; //TODO
-        public static final double pExtensionP = 1; //TODO
-        public static final double pExtensionI = 0; //TODO
-        public static final double pExtensionD = 0; //TODO
+        public static final double pElevatorS = 0; //TODO
+        public static final double pElevatorA = 0; //TODO
+        public static final double pElevatorV = 0; //TODO
+        public static final double pElevatorG = 0; //TODO
+        public static final double pElevatorP = 1; //TODO
+        public static final double pElevatorI = 0; //TODO
+        public static final double pElevatorD = 0; //TODO
 
         public static final double pWristS = 0; //TODO
         public static final double pWristA = 0; //TODO
@@ -132,9 +134,9 @@ public class Constants{
         public static final double mmPivotkA = 0; //TODO
         public static final double mmPivotkV = 0; //TODO
 
-        public static final double mmExtensionCruise = 0; //TODO 
-        public static final double mmExtensionkA = 0; //TODO
-        public static final double mmExtensionkV = 0; //TODO
+        public static final double mmElevatorCruise = 0; //TODO 
+        public static final double mmElevatorkA = 0; //TODO
+        public static final double mmElevatorkV = 0; //TODO
 
         public static final double mmWristCruise = 0; //TODO
         public static final double mmWristkA = 0; //TODO
@@ -142,50 +144,54 @@ public class Constants{
 
         //Motor Configs
         public static final double cPivotGR = 120;
-        public static final double cExtensionGR = 6;
+        public static final double cElevatorGR = 6;
         public static final double cWristGR = 106.4;
 
         public static final double cPivotStatorCL = 50; //TODO
-        public static final double cExtensionStatorCL = 50; //TODO
+        public static final double cElevatorStatorCL = 50; //TODO
         public static final double cWristStatorCL = 50; //TODO
 
         //Tolerances
         public static final double tPivot = 0.5; //TODO
-        public static final double tExtension = 0.5; //TODO
+        public static final double tElevator = 0.5; //TODO
         public static final double tWrist = 0.5; //TODO
 
         //Limits
         public static final double lPivotMin = 0; //Degrees //TODO
         public static final double lPivotMax = 15; //Degrees //TODO
 
-        public static final double lExtensionMin = 0; //Meters //TODO
-        public static final double lExtensionMax = 5; //Meters //TODO
+        public static final double lElevatorMin = 0; //Meters //TODO
+        public static final double lElevatorMax = 5; //Meters //TODO
 
         public static final double lWristMin = 0; //Degrees //TODO
         public static final double lWristMax = 15; //Degrees //TODO
         
         //Goals
-        public static final double lPivotL1 = 0; //Degrees //TODO
-        public static final double lPivotL2 = 0; //Degrees //TODO
-        public static final double lPivolL3 = 0; //Degrees //TODO
-        public static final double lPivotL4 = 0; //Degrees //TODO
+        public static final double gPivotL1 = 0; //Degrees //TODO
+        public static final double gPivotL2 = 0; //Degrees //TODO
+        public static final double gPivolL3 = 0; //Degrees //TODO
+        public static final double gPivotL4 = 0; //Degrees //TODO
+        public static final double gPivotGround = 0; //Degrees //TODO
+        public static final double gPivotStart = 0; //Degrees //TODO
 
-        public static final double lExtensionL1 = 0; //Meters //TODO
-        public static final double lExtensionL2 = 0; //Meters //TODO
-        public static final double lExtensionL3 = 0; //Meters //TODO
-        public static final double lExtensionL4 = 0; //Meters //TODO
+        public static final double gElevatorL1 = 0; //Meters //TODO
+        public static final double gElevatorL2 = 0; //Meters //TODO
+        public static final double gElevatorL3 = 0; //Meters //TODO
+        public static final double gElevatorL4 = 0; //Meters //TODO
+        public static final double gElevatorGround = 0; //Meters //TODO
+        public static final double gElevatorStart = 0; //Meters //TODO
 
-        public static final double lWristL1 = 0; //Degrees //TODO
-        public static final double lWristL23 = 0; //Degrees //TODO
-        public static final double lWristL4 = 0; //Degrees //TODO
+        public static final double gWristL1 = 0; //Degrees //TODO
+        public static final double gWristL23 = 0; //Degrees //TODO
+        public static final double gWristL4 = 0; //Degrees //TODO
+        public static final double gWristGround = 0; //Degrees //TODO
+        public static final double gWristStart = 0; //Degrees //TODO
 
         //Misc
-        public static final double kPivotRotationPerDegrees = 1; // Rotation/Degrees | How many degrees the pivot rotates when the motor does 1 full rotation  //TODO
-        public static final double kExtensionRotationPerMeters = 1; //Rotation/Meters | How many meters the extension arm extends when the motor does 1 full rotation  //TODO
-        public static final double kWristRotationPerDegrees = 1; // Rotation/Degrees | How many degrees the wrist rotates when the motor does 1 full rotation  //TODO
+        public static final double kElevatorDrumRadius = Units.inchesToMeters(1.751)/2; //Meters | The radius of the drum wheel
     }
 
-    public class sIntake{
+    public class sEndEffector{
         //IDs
         public static final int dAlgaeRoller = 30;
         public static final int dLeftRoller = 31;

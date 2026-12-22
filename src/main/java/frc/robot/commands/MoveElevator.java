@@ -2,42 +2,42 @@ package frc.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
-import frc.robot.subsystems.Elevator;
+import frc.robot.subsystems.Arm;
 
 public class MoveElevator extends Command{
     
-    private Elevator elevator = Constants.elevator;
+    private Arm arm = Constants.arm;
 
     private double targetPivotRotation;
     private double targetElevatorExtension;
     private double targetWristRotation;
 
-    public MoveElevator(double PivotRotation, double ElevatorExtensionAmount, double WristRotation){
+    public MoveElevator(double PivotRotation, double armExtensionAmount, double WristRotation){
         targetPivotRotation = PivotRotation;
-        targetElevatorExtension = ElevatorExtensionAmount;
+        targetElevatorExtension = armExtensionAmount;
         targetWristRotation = WristRotation;
-        addRequirements(elevator);
+        addRequirements(arm);
     }
 
     @Override
     public void initialize(){
-        elevator.setPivotRotation(targetPivotRotation);
-        elevator.setExtensionDistance(targetElevatorExtension);
-        elevator.setWristRotation(targetWristRotation);
+        arm.setPivotRotation(targetPivotRotation);
+        arm.setExtensionDistance(targetElevatorExtension);
+        arm.setWristRotation(targetWristRotation);
     }
 
     @Override
     public boolean isFinished(){
         return
-        Math.abs(elevator.getPivotRotation() - targetPivotRotation) < Constants.sElevator.tPivot &&
-        Math.abs(elevator.getExtensionDistance() - targetElevatorExtension) < Constants.sElevator.tExtension &&
-        Math.abs(elevator.getWristRotation() - targetWristRotation) < Constants.sElevator.tWrist;
+        Math.abs(arm.getPivotRotation() - targetPivotRotation) < Constants.sArm.tPivot &&
+        Math.abs(arm.getExtensionDistance() - targetElevatorExtension) < Constants.sArm.tElevator &&
+        Math.abs(arm.getWristRotation() - targetWristRotation) < Constants.sArm.tWrist;
     }
    
     @Override
     public void end(boolean isInterrupted){
-        elevator.stopPivot();
-        elevator.stopExtension();
-        elevator.stopWrist();
+        arm.stopPivot();
+        arm.stopExtension();
+        arm.stopWrist();
     }
 }

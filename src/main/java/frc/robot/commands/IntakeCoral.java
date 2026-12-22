@@ -1,36 +1,37 @@
 package frc.robot.commands;
 
+import com.ctre.phoenix6.signals.MotorAlignmentValue;
+
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
-import frc.robot.subsystems.Intake;
+import frc.robot.subsystems.EndEffector;
 
 public class IntakeCoral extends Command{
     
-    private Intake intake = Constants.intake;
+    private EndEffector endEffector = Constants.endEffector;
     
     public IntakeCoral(){
-        addRequirements(intake);
+        addRequirements(endEffector);
     }
 
     @Override
     public void initialize(){
-        intake.setAlgaeVelocity(Constants.sIntake.gRollerVelocity);
+        endEffector.setSideRollerVelocity(Constants.sEndEffector.gRollerVelocity,MotorAlignmentValue.Opposed);
     }
 
     @Override
     public boolean isFinished(){
         return(
-            !intake.getLeftCANRangeDetected() &&
-            !intake.getRightCANRangeDetected() &&
-            intake.getTopCANRangeDetected() &&
-            intake.getBottomCANRangeDetected()
+            !endEffector.getLeftCANRangeDetected() &&
+            !endEffector.getRightCANRangeDetected() &&
+            endEffector.getTopCANRangeDetected() &&
+            endEffector.getBottomCANRangeDetected()
         );
     }
 
     @Override
     public void end(boolean interrupted){
-        intake.stopLeftRoller();
-        intake.stopRightRoller();
+        endEffector.stopLeftRoller();
+        endEffector.stopRightRoller();
     }
-
 }
