@@ -22,7 +22,7 @@ public class MoveElevator extends Command{
     @Override
     public void initialize(){
         arm.setPivotRotation(targetPivotRotation);
-        arm.setExtensionDistance(targetElevatorExtension);
+        arm.setElevatorDistance(targetElevatorExtension);
         arm.setWristRotation(targetWristRotation);
     }
 
@@ -30,14 +30,14 @@ public class MoveElevator extends Command{
     public boolean isFinished(){
         return
         Math.abs(arm.getPivotRotation() - targetPivotRotation) < Constants.sArm.tPivot &&
-        Math.abs(arm.getExtensionDistance() - targetElevatorExtension) < Constants.sArm.tElevator &&
+        Math.abs(arm.getElevatorDistance() - targetElevatorExtension) < Constants.sArm.tElevator &&
         Math.abs(arm.getWristRotation() - targetWristRotation) < Constants.sArm.tWrist;
     }
    
     @Override
     public void end(boolean isInterrupted){
         arm.stopPivot();
-        arm.stopExtension();
+        arm.stopElevator();
         arm.stopWrist();
     }
 }

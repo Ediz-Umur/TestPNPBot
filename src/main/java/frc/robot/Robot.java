@@ -22,12 +22,18 @@ public class Robot extends TimedRobot {
 
     public Robot() {
         m_robotContainer = new RobotContainer();
+
+        Constants.arm.setElevatorEncoderPosition(0);
+        Constants.arm.setPivotEncoderPosition(0);
+        Constants.arm.setWristEncoderPosition(0);
     }
 
     @Override
     public void robotPeriodic() {
         m_timeAndJoystickReplay.update();
         CommandScheduler.getInstance().run(); 
+
+        Vision.OdometryCycle();
     }
 
     @Override

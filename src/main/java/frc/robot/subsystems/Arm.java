@@ -83,25 +83,25 @@ public class Arm extends SubsystemBase{
     }
 
     public void setPivotRotation(double Degrees){
-        MotionMagicExpoTorqueCurrentFOC control = new MotionMagicExpoTorqueCurrentFOC(Degrees * 360);
+        MotionMagicExpoTorqueCurrentFOC control = new MotionMagicExpoTorqueCurrentFOC(Degrees / 360);
         m_PivotLeader.setControl(control);
         m_PivotFollower.setControl(new Follower(Constants.sArm.dPivotLeader, MotorAlignmentValue.Aligned));
     }
 
     public void setElevatorDistance(double Meters){
-        MotionMagicExpoTorqueCurrentFOC control = new MotionMagicExpoTorqueCurrentFOC(Meters / 2 * Math.PI * Constants.sArm.kElevatorDrumRadius);
+        MotionMagicExpoTorqueCurrentFOC control = new MotionMagicExpoTorqueCurrentFOC(Meters / (2 * Math.PI * Constants.sArm.kElevatorDrumRadius));
         m_ElevatorLeader.setControl(control);
         m_ElevatorFollower.setControl(new Follower(0, MotorAlignmentValue.Aligned));
     }
 
     public void setWristRotation(double Degrees){
-        MotionMagicExpoTorqueCurrentFOC control = new MotionMagicExpoTorqueCurrentFOC(Degrees * 360);
+        MotionMagicExpoTorqueCurrentFOC control = new MotionMagicExpoTorqueCurrentFOC(Degrees / 360);
         m_Wrist.setControl(control);
     }
 
     //Returns DEGREES
     public double getPivotRotation(){
-        return m_PivotLeader.getPosition().getValueAsDouble() / 360;
+        return m_PivotLeader.getPosition().getValueAsDouble() * 360;
     }
 
     //Returns METERS
@@ -111,7 +111,7 @@ public class Arm extends SubsystemBase{
 
     //Returns DEGREES
     public double getWristRotation(){
-        return m_Wrist.getPosition().getValueAsDouble() / 360;
+        return m_Wrist.getPosition().getValueAsDouble() * 360;
     }
 
     public void stopPivot(){
@@ -126,5 +126,19 @@ public class Arm extends SubsystemBase{
 
     public void stopWrist(){
         m_Wrist.stopMotor();
+    }
+
+    public void setPivotEncoderPosition(double degrees){
+        m_PivotLeader.setPosition(degrees / 360);
+        m_PivotFollower.setPosition(degrees / 360);
+    }
+
+    public void setElevatorEncoderPosition(double meters){
+        m_ElevatorLeader.setPosition(meters / (2 * Math.PI * Constants.sArm.kElevatorDrumRadius));
+        m_ElevatorFollower.setPosition(meters / (2 * Math.PI * Constants.sArm.kElevatorDrumRadius));
+    }
+
+    public void setWristEncoderPosition(double degrees){
+        m_Wrist.setPosition(degrees / 360);
     }
 }

@@ -1,8 +1,19 @@
 package frc.robot;
 
+import edu.wpi.first.apriltag.AprilTagFieldLayout;
+import edu.wpi.first.apriltag.AprilTagFields;
+import edu.wpi.first.math.Matrix;
+import edu.wpi.first.math.VecBuilder;
+import edu.wpi.first.math.geometry.Rotation3d;
+import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.math.geometry.Translation3d;
+import edu.wpi.first.math.numbers.N1;
+import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.units.Unit;
+import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.Arm;
+import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.subsystems.EndEffector;
 
 /*
@@ -95,6 +106,42 @@ public class Constants{
 
     public static final Arm arm = new Arm();
     public static final EndEffector endEffector = new EndEffector();
+    public static final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
+    
+    public class sVision{
+        //Camera Specifics
+        public static final AprilTagFieldLayout field = AprilTagFieldLayout.loadField(AprilTagFields.k2025ReefscapeAndyMark); //TODO ESK WHETHER THIS IS ANDYMARK OR WELDED
+
+        public static final Camera[] cCameras = {
+            new Camera("Tavuk", 0.026, -0.324, 0.411, 0, -25, -90, field),
+            new Camera("Karga", 0.026, 0.324, 0.411, 0, -25, 90, field),
+            new Camera("Ordek", 0.333, 0, 0.203, 0, -15, 3.5, field)
+        };
+
+        /* 
+
+        public static final String[] cCameraNames = {"Tavuk", "Karga", "Ordek"};
+        public static final Transform3d[] cRobotToCameraPositions = {
+            new Transform3d(new Translation3d(0.026,-0.324,0.411), new Rotation3d(0, -Units.degreesToRadians(25), -Units.degreesToRadians(90))),
+            new Transform3d(new Translation3d(0.026,0.324,0.411), new Rotation3d(0, -Units.degreesToRadians(25), Units.degreesToRadians(90))),
+            new Transform3d(new Translation3d(0.333, 0, 0.203), new Rotation3d(0, -Units.degreesToRadians(15), Units.degreesToRadians(3.5)))
+        };
+
+        */
+
+        //Pose Estimator
+        public final static Matrix<N3, N1> pSingleTag = VecBuilder.fill(1.1, 1.1, 1.5);
+        public final static Matrix<N3, N1> pMultitag = VecBuilder.fill(0.7, 0.7, 0.9);
+
+        public final static double pAvgMaxDistance = 4; //How far the avgDist has to be for a 1 tag pose before the pose is trashed
+        public final static double pStdPenalty = 30; //How much the Std dev is increased for 1 tag poses (LOWER MEANS MORE PENALTY)
+
+        public final static double pMaxAmbiguity = 0.2; //THe maximum ambiguity in a target before the pose estimate is trashed
+
+        //Apriltag Rejection
+        public static final double rMaxTurnSpeed = 30; //RotationsPerMinute
+        public static final double rMaxAmbiguity = 0.9; //Percent (1 is 100%) | The maximum amount of ambiguity that is accepted
+    }
 
     public class sArm{
         //IDs
