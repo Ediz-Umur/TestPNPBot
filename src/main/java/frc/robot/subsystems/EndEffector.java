@@ -46,6 +46,10 @@ public class EndEffector extends SubsystemBase{
         m_LRCANRangeCNF.ProximityParams.MinSignalStrengthForValidMeasurement = Constants.sEndEffector.rLRMinimumStrength;
         m_LRCANRangeCNF.ProximityParams.ProximityThreshold = Constants.sEndEffector.rLRDistanceThreshold;
 
+        //Setting up motor values
+        m_AlgaeCNF.Feedback.SensorToMechanismRatio = Constants.sEndEffector.cAlgaeGR;
+        m_RollerCNF.Feedback.SensorToMechanismRatio = Constants.sEndEffector.cRollerGR;
+
         //Setting up PID values
         m_AlgaeCNF.Slot0.kS = Constants.sEndEffector.pAlgaeS;
         m_AlgaeCNF.Slot0.kA = Constants.sEndEffector.pAlgaeA;

@@ -87,4 +87,24 @@ public class Vision{
     public static Matrix <N3, N1> getCurrentStdDevs(){
         return CurrentSTDDevs;
     }
+
+    //Gets the local odometry off of the specified tag IDs
+    public static void getLocalOdometry(int[] tagIDs){
+        boolean anyTagFound = false;
+        for(Camera c : Constants.sVision.cCameras){
+
+            boolean getOdometry = false;
+            PhotonCamera camera = c.getCameraObject();
+            PhotonPoseEstimator poseEstimator = c.getPoseEstimator();
+            Optional<EstimatedRobotPose> visEst = Optional.empty();
+
+            for(PhotonPipelineResult result : camera.getAllUnreadResults()){
+                for(int t = 0; t < result.getTargets().size(); t++){
+                    for(int id : tagIDs){
+                        if(result.getTargets().get(t).fiducialId == id) getOdometry = true;
+                    }
+                }
+            }
+        }
+    }
 }

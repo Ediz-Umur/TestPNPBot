@@ -152,11 +152,11 @@ public class Constants{
         public static final int dWrist = 24;
 
         //PID
-        public static final double pPivotS = 0; //TODO
+        public static final double pPivotS = 4.75;
         public static final double pPivotA = 0; //TODO
         public static final double pPivotV = 0; //TODO
-        public static final double pPivotG = 0; //TODO
-        public static final double pPivotP = 1; //TODO
+        public static final double pPivotG = 7.75;
+        public static final double pPivotP = 100; //TODO
         public static final double pPivotI = 0; //TODO
         public static final double pPivotD = 0; //TODO
 
@@ -168,13 +168,13 @@ public class Constants{
         public static final double pElevatorI = 0; //TODO
         public static final double pElevatorD = 0; //TODO
 
-        public static final double pWristS = 0; //TODO
+        public static final double pWristS = 0.25;
         public static final double pWristA = 0; //TODO
         public static final double pWristV = 0; //TODO
-        public static final double pWristG = 0; //TODO
-        public static final double pWristP = 1; //TODO
+        public static final double pWristG = 4.35;
+        public static final double pWristP = 1000;
         public static final double pWristI = 0; //TODO
-        public static final double pWristD = 0; //TODO
+        public static final double pWristD = 30;
 
         //MotionMagic
         public static final double mmPivotCruise = 0; //TODO
@@ -192,7 +192,7 @@ public class Constants{
         //Motor Configs
         public static final double cPivotGR = 120;
         public static final double cElevatorGR = 6;
-        public static final double cWristGR = 106.4;
+        public static final double cWristGR = 59.85;
 
         public static final double cPivotStatorCL = 50; //TODO
         public static final double cElevatorStatorCL = 50; //TODO
@@ -204,8 +204,8 @@ public class Constants{
         public static final double tWrist = 0.5; //TODO
 
         //Limits
-        public static final double lPivotMin = 0; //Degrees //TODO
-        public static final double lPivotMax = 15; //Degrees //TODO
+        public static final double lPivotMin = 0; //Degrees
+        public static final double lPivotMax = 95; //Degrees
 
         public static final double lElevatorMin = 0; //Meters //TODO
         public static final double lElevatorMax = 5; //Meters //TODO
@@ -241,22 +241,22 @@ public class Constants{
     public class sEndEffector{
         //IDs
         public static final int dAlgaeRoller = 30;
-        public static final int dLeftRoller = 31;
-        public static final int dRightRoller = 32;
+        public static final int dRightRoller = 31;
+        public static final int dLeftRoller = 32;
 
         public static final int dTopCANRange = 33;
-        public static final int dLeftCANRange = 34;
-        public static final int dRightCANRange = 35;
+        public static final int dRightCANRange = 34;
+        public static final int dLeftCANRange = 35;
         public static final int dBottomCANRange = 36;
 
         //PID Gains
-        public static final double pAlgaeS = 0; //TODO
-        public static final double pAlgaeA = 0; //TODO
-        public static final double pAlgaeV = 0; //TODO
-        public static final double pAlgaeG = 0; //TODO
-        public static final double pAlgaeP = 1; //TODO
-        public static final double pAlgaeI = 0; //TODO
-        public static final double pAlgaeD = 0; //TODO
+        public static final double pAlgaeS = 0.215;
+        public static final double pAlgaeA = 0;
+        public static final double pAlgaeV = 1.15;
+        public static final double pAlgaeG = 0;
+        public static final double pAlgaeP = 3.6;
+        public static final double pAlgaeI = 0;
+        public static final double pAlgaeD = 0;
 
         public static final double pRollerS = 0; //TODO
         public static final double pRollerA = 0; //TODO 
@@ -267,7 +267,7 @@ public class Constants{
         public static final double pRollerD = 0; //TODO
 
         //Motor Configs
-        public static final double cRollerGR = 10.5;
+        public static final double cRollerGR = 9.85;
         public static final double cAlgaeGR = 3.5;
 
         public static final double cRollerStatorCL = 50; //TODO

@@ -6,7 +6,10 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.MotionMagicExpoTorqueCurrentFOC;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.GravityTypeValue;
+import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
+import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
@@ -34,6 +37,16 @@ public class Arm extends SubsystemBase{
 
     public Arm(){
 
+        //Setting up motor values
+        m_PivotCNF.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
+
+        m_PivotCNF.Feedback.SensorToMechanismRatio = Constants.sArm.cPivotGR;
+        m_ElevatorCNF.Feedback.SensorToMechanismRatio = Constants.sArm.cElevatorGR;
+        m_WristCNF.Feedback.SensorToMechanismRatio = Constants.sArm.cWristGR;
+
+        m_PivotCNF.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+        m_WristCNF.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+
         //PID Gains
         m_PivotPID.kS = Constants.sArm.pPivotS;
         m_PivotPID.kA = Constants.sArm.pPivotA;
@@ -42,6 +55,7 @@ public class Arm extends SubsystemBase{
         m_PivotPID.kP = Constants.sArm.pPivotP;
         m_PivotPID.kI = Constants.sArm.pPivotI;
         m_PivotPID.kD = Constants.sArm.pPivotD;
+        m_PivotPID.GravityType = GravityTypeValue.Arm_Cosine;
 
         m_ElevatorPID.kS = Constants.sArm.pElevatorS;
         m_ElevatorPID.kA = Constants.sArm.pElevatorA;
@@ -58,6 +72,7 @@ public class Arm extends SubsystemBase{
         m_WristPID.kP = Constants.sArm.pWristP;
         m_WristPID.kI = Constants.sArm.pWristI;
         m_WristPID.kD = Constants.sArm.pWristD;
+        m_WristPID.GravityType = GravityTypeValue.Arm_Cosine;
 
         //MotionMagic Gains
         m_PivotMM.MotionMagicCruiseVelocity = Constants.sArm.mmPivotCruise;
@@ -71,7 +86,6 @@ public class Arm extends SubsystemBase{
         m_WristMM.MotionMagicCruiseVelocity = Constants.sArm.mmWristCruise;
         m_WristMM.MotionMagicExpo_kA = Constants.sArm.mmWristkA;
         m_WristMM.MotionMagicExpo_kV = Constants.sArm.mmWristkV;
-
 
         m_PivotLeader.getConfigurator().apply(m_PivotCNF);
         m_PivotFollower.getConfigurator().apply(m_PivotCNF);
