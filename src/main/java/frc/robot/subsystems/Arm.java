@@ -2,6 +2,7 @@ package frc.robot.subsystems;
 
 import com.ctre.phoenix6.configs.MotionMagicConfigs;
 import com.ctre.phoenix6.configs.Slot0Configs;
+import com.ctre.phoenix6.configs.Slot1Configs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.MotionMagicExpoTorqueCurrentFOC;
@@ -29,6 +30,7 @@ public class Arm extends SubsystemBase{
 
     private Slot0Configs m_PivotPID = m_PivotCNF.Slot0;
     private Slot0Configs m_ElevatorPID = m_ElevatorCNF.Slot0;
+    private Slot1Configs m_ElevatorPIDS1 = m_ElevatorCNF.Slot1;
     private Slot0Configs m_WristPID = m_WristCNF.Slot0;
 
     private MotionMagicConfigs m_PivotMM = m_PivotCNF.MotionMagic;
@@ -45,6 +47,7 @@ public class Arm extends SubsystemBase{
         m_WristCNF.Feedback.SensorToMechanismRatio = Constants.sArm.cWristGR;
 
         m_PivotCNF.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+        m_ElevatorCNF.MotorOutput.NeutralMode = NeutralModeValue.Brake;
         m_WristCNF.MotorOutput.NeutralMode = NeutralModeValue.Brake;
 
         //PID Gains
@@ -64,6 +67,14 @@ public class Arm extends SubsystemBase{
         m_ElevatorPID.kP = Constants.sArm.pElevatorP;
         m_ElevatorPID.kI = Constants.sArm.pElevatorI;
         m_ElevatorPID.kD = Constants.sArm.pElevatorD;
+
+        m_ElevatorPIDS1.kS = Constants.sArm.pElevatorS1;
+        m_ElevatorPIDS1.kA = Constants.sArm.pElevatorA1;
+        m_ElevatorPIDS1.kV = Constants.sArm.pElevatorV1;
+        m_ElevatorPIDS1.kG = Constants.sArm.pElevatorG1;
+        m_ElevatorPIDS1.kP = Constants.sArm.pElevatorP1;
+        m_ElevatorPIDS1.kI = Constants.sArm.pElevatorI1;
+        m_ElevatorPIDS1.kD = Constants.sArm.pElevatorD1;
 
         m_WristPID.kS = Constants.sArm.pWristS;
         m_WristPID.kA = Constants.sArm.pWristA;
@@ -102,8 +113,8 @@ public class Arm extends SubsystemBase{
         m_PivotFollower.setControl(new Follower(Constants.sArm.dPivotLeader, MotorAlignmentValue.Aligned));
     }
 
-    public void setElevatorDistance(double Meters){
-        MotionMagicExpoTorqueCurrentFOC control = new MotionMagicExpoTorqueCurrentFOC(Meters / (2 * Math.PI * Constants.sArm.kElevatorDrumRadius));
+    public void setElevatorDistance(double Meters, int slot){
+        MotionMagicExpoTorqueCurrentFOC control = new MotionMagicExpoTorqueCurrentFOC(Meters / (2 * Math.PI * Constants.sArm.kElevatorDrumRadius)).withSlot(slot);
         m_ElevatorLeader.setControl(control);
         m_ElevatorFollower.setControl(new Follower(0, MotorAlignmentValue.Aligned));
     }

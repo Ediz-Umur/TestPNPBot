@@ -89,7 +89,7 @@ public class Vision{
     }
 
     //Gets the local odometry off of the specified tag IDs
-    public static void getLocalOdometry(int[] tagIDs){
+    public static boolean getLocalOdometry(int[] tagIDs){
         boolean anyTagFound = false;
         for(Camera c : Constants.sVision.cCameras){
 
@@ -102,9 +102,21 @@ public class Vision{
                 for(int t = 0; t < result.getTargets().size(); t++){
                     for(int id : tagIDs){
                         if(result.getTargets().get(t).fiducialId == id) getOdometry = true;
+                        else result.getTargets().remove(t);
                     }
                 }
+                if(getOdometry){
+                    visEst = poseEstimator.estimateCoprocMultiTagPose(result);
+                    if (visEst.isEmpty()){
+                        visEst = poseEstimator.estimateLowestAmbiguityPose(result);
+                    }
+
+                    visEst.ifPresent(est -> {Constants.drivetrain.addVisionMeasurement(est.estimatedPose.toPose2d(), result.getTimestampSeconds(), VecBuilder.fill(0, 0, 0));});
+                }
             }
+            if (getOdometry) anyTagFound = true;
         }
+
+        return anyTagFound;
     }
 }

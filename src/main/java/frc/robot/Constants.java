@@ -156,24 +156,32 @@ public class Constants{
         public static final double pPivotA = 0; //TODO
         public static final double pPivotV = 0; //TODO
         public static final double pPivotG = 7.75;
-        public static final double pPivotP = 100; //TODO
+        public static final double pPivotP = 3000;
         public static final double pPivotI = 0; //TODO
-        public static final double pPivotD = 0; //TODO
+        public static final double pPivotD = 400;
 
-        public static final double pElevatorS = 0; //TODO
-        public static final double pElevatorA = 0; //TODO
-        public static final double pElevatorV = 0; //TODO
-        public static final double pElevatorG = 0; //TODO
-        public static final double pElevatorP = 1; //TODO
-        public static final double pElevatorI = 0; //TODO
-        public static final double pElevatorD = 0; //TODO
+        public static final double pElevatorS = 6.25;
+        public static final double pElevatorA = 0;
+        public static final double pElevatorV = 0;
+        public static final double pElevatorG = 17.75;
+        public static final double pElevatorP = 1500;
+        public static final double pElevatorI = 0;
+        public static final double pElevatorD = 47.5;
+
+        public static final double pElevatorS1 = 6.25;
+        public static final double pElevatorA1 = 0;
+        public static final double pElevatorV1 = 0;
+        public static final double pElevatorG1 = 0;
+        public static final double pElevatorP1 = 100;
+        public static final double pElevatorI1 = 0;
+        public static final double pElevatorD1 = 20;
 
         public static final double pWristS = 0.25;
-        public static final double pWristA = 0; //TODO
-        public static final double pWristV = 0; //TODO
+        public static final double pWristA = 0;
+        public static final double pWristV = 0;
         public static final double pWristG = 4.35;
         public static final double pWristP = 1000;
-        public static final double pWristI = 0; //TODO
+        public static final double pWristI = 0;
         public static final double pWristD = 30;
 
         //MotionMagic
@@ -235,7 +243,7 @@ public class Constants{
         public static final double gWristStart = 0; //Degrees //TODO
 
         //Misc
-        public static final double kElevatorDrumRadius = Units.inchesToMeters(1.751)/2; //Meters | The radius of the drum wheel
+        public static final double kElevatorDrumRadius = Units.inchesToMeters(0.8755); //Meters | The radius of the drum wheel
     }
 
     public class sEndEffector{
@@ -258,13 +266,13 @@ public class Constants{
         public static final double pAlgaeI = 0;
         public static final double pAlgaeD = 0;
 
-        public static final double pRollerS = 0; //TODO
-        public static final double pRollerA = 0; //TODO 
-        public static final double pRollerV = 0; //TODO
-        public static final double pRollerG = 0; //TODO
-        public static final double pRollerP = 1; //TODO
-        public static final double pRollerI = 0; //TODO
-        public static final double pRollerD = 0; //TODO
+        public static final double pRollerS = 3.6;
+        public static final double pRollerA = 0; 
+        public static final double pRollerV = 0;
+        public static final double pRollerG = 0;
+        public static final double pRollerP = 30;
+        public static final double pRollerI = 0;
+        public static final double pRollerD = 0;
 
         //Motor Configs
         public static final double cRollerGR = 9.85;

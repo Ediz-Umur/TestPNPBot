@@ -17,7 +17,7 @@ public class IntakeCoralFromGround extends Command{
     @Override
     public void initialize(){
         arm.setPivotRotation(Constants.sArm.gPivotGround);
-        arm.setElevatorDistance(Constants.sArm.gElevatorGround);
+        arm.setElevatorDistance(Constants.sArm.gElevatorGround, 1);
         arm.setWristRotation(Constants.sArm.gWristGround);
 
         endEffector.setAlgaeVelocity(Constants.sEndEffector.gAlgaeVelocity);

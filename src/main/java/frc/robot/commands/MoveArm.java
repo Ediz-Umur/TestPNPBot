@@ -4,7 +4,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.subsystems.Arm;
 
-public class MoveElevator extends Command{
+public class MoveArm extends Command{
     
     private Arm arm = Constants.arm;
 
@@ -12,7 +12,7 @@ public class MoveElevator extends Command{
     private double targetElevatorExtension;
     private double targetWristRotation;
 
-    public MoveElevator(double PivotRotation, double armExtensionAmount, double WristRotation){
+    public MoveArm(double PivotRotation, double armExtensionAmount, double WristRotation){
         targetPivotRotation = PivotRotation;
         targetElevatorExtension = armExtensionAmount;
         targetWristRotation = WristRotation;
@@ -22,8 +22,9 @@ public class MoveElevator extends Command{
     @Override
     public void initialize(){
         arm.setPivotRotation(targetPivotRotation);
-        arm.setElevatorDistance(targetElevatorExtension);
         arm.setWristRotation(targetWristRotation);
+        if(targetElevatorExtension == 0) arm.setElevatorDistance(targetElevatorExtension, 1);
+        else arm.setElevatorDistance(targetElevatorExtension, 0);
     }
 
     @Override
