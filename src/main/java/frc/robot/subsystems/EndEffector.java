@@ -34,48 +34,45 @@ public class EndEffector extends SubsystemBase{
     private CANrange m_BottomCANRange = new CANrange(Constants.sEndEffector.dBottomCANRange);
 
     //CANRange Configurations
-    private CANrangeConfiguration m_LRCANRangeCNF = new CANrangeConfiguration();
-    private CANrangeConfiguration m_TBCANRangeCNF = new CANrangeConfiguration();
+    private CANrangeConfiguration m_CANRangeCNF = new CANrangeConfiguration();
 
     public EndEffector(){
 
         //CANRange Configs
-        m_TBCANRangeCNF.ProximityParams.MinSignalStrengthForValidMeasurement = Constants.sEndEffector.rTBMinimumStrength;
-        m_TBCANRangeCNF.ProximityParams.ProximityThreshold = Constants.sEndEffector.rTBDistanceThreshold;
-
-        m_LRCANRangeCNF.ProximityParams.MinSignalStrengthForValidMeasurement = Constants.sEndEffector.rLRMinimumStrength;
-        m_LRCANRangeCNF.ProximityParams.ProximityThreshold = Constants.sEndEffector.rLRDistanceThreshold;
+        m_CANRangeCNF.ProximityParams.MinSignalStrengthForValidMeasurement = Constants.sEndEffector.rCRMinimumStrength;
+        m_CANRangeCNF.ProximityParams.ProximityThreshold = Constants.sEndEffector.rCRDistanceThreshold;
+        m_CANRangeCNF.ProximityParams.ProximityHysteresis = Constants.sEndEffector.rCRDistanceHysteresis;
 
         //Setting up motor values
         m_AlgaeCNF.Feedback.SensorToMechanismRatio = Constants.sEndEffector.cAlgaeGR;
         m_RollerCNF.Feedback.SensorToMechanismRatio = Constants.sEndEffector.cRollerGR;
 
         //Setting up PID values
-        m_AlgaeCNF.Slot0.kS = Constants.sEndEffector.pAlgaeS;
-        m_AlgaeCNF.Slot0.kA = Constants.sEndEffector.pAlgaeA;
-        m_AlgaeCNF.Slot0.kV = Constants.sEndEffector.pAlgaeV;
-        m_AlgaeCNF.Slot0.kG = Constants.sEndEffector.pAlgaeG;
-        m_AlgaeCNF.Slot0.kP = Constants.sEndEffector.pAlgaeP;
-        m_AlgaeCNF.Slot0.kI = Constants.sEndEffector.pAlgaeI;
-        m_AlgaeCNF.Slot0.kD = Constants.sEndEffector.pAlgaeD;
+        m_AlgaePID.kS = Constants.sEndEffector.pAlgaeS;
+        m_AlgaePID.kA = Constants.sEndEffector.pAlgaeA;
+        m_AlgaePID.kV = Constants.sEndEffector.pAlgaeV;
+        m_AlgaePID.kG = Constants.sEndEffector.pAlgaeG;
+        m_AlgaePID.kP = Constants.sEndEffector.pAlgaeP;
+        m_AlgaePID.kI = Constants.sEndEffector.pAlgaeI;
+        m_AlgaePID.kD = Constants.sEndEffector.pAlgaeD;
 
-        m_RollerCNF.Slot0.kS = Constants.sEndEffector.pRollerS;
-        m_RollerCNF.Slot0.kA = Constants.sEndEffector.pRollerA;
-        m_RollerCNF.Slot0.kV = Constants.sEndEffector.pRollerV;
-        m_RollerCNF.Slot0.kG = Constants.sEndEffector.pRollerG;
-        m_RollerCNF.Slot0.kP = Constants.sEndEffector.pRollerP;
-        m_RollerCNF.Slot0.kI = Constants.sEndEffector.pRollerI;
-        m_RollerCNF.Slot0.kD = Constants.sEndEffector.pRollerD;
+        m_RollerPID.kS = Constants.sEndEffector.pRollerS;
+        m_RollerPID.kA = Constants.sEndEffector.pRollerA;
+        m_RollerPID.kV = Constants.sEndEffector.pRollerV;
+        m_RollerPID.kG = Constants.sEndEffector.pRollerG;
+        m_RollerPID.kP = Constants.sEndEffector.pRollerP;
+        m_RollerPID.kI = Constants.sEndEffector.pRollerI;
+        m_RollerPID.kD = Constants.sEndEffector.pRollerD;
 
         //Applying configs
         m_Algae.getConfigurator().apply(m_AlgaeCNF);
         m_LeftRoller.getConfigurator().apply(m_RollerCNF);
         m_RightRoller.getConfigurator().apply(m_RollerCNF);
 
-        m_LeftCANRange.getConfigurator().apply(m_LRCANRangeCNF);
-        m_RightCANRange.getConfigurator().apply(m_LRCANRangeCNF);
-        m_TopCANRange.getConfigurator().apply(m_TBCANRangeCNF);
-        m_BottomCANRange.getConfigurator().apply(m_TBCANRangeCNF);
+        m_LeftCANRange.getConfigurator().apply(m_CANRangeCNF);
+        m_RightCANRange.getConfigurator().apply(m_CANRangeCNF);
+        m_TopCANRange.getConfigurator().apply(m_CANRangeCNF);
+        m_BottomCANRange.getConfigurator().apply(m_CANRangeCNF);
 
     }
 

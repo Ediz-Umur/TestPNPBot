@@ -282,11 +282,9 @@ public class Constants{
         public static final double cAlgaeStatorCL = 50; //TODO
 
         //CANRange Configs
-        public static final double rLRMinimumStrength = 2000; //Signal Strength | The minimum signal accepted from a CANRange to be considered a real value //TODO
-        public static final double rLRDistanceThreshold = 0.5; //Meters | The threshold for detection, any detection below this number is a candidate for a detection trigger. //TODO
-
-        public static final double rTBMinimumStrength = 2000; //Signal Strength | The minimum signal accepted from a CANRange to be considered a real value //TODO
-        public static final double rTBDistanceThreshold = 0.5; //Meters | The threshold for detection, any detection below this number is a candidate for a detection trigger. //TODO
+        public static final double rCRMinimumStrength = 15000; //Signal Strength | The minimum signal accepted from a CANRange to be considered a real value
+        public static final double rCRDistanceThreshold = 0.03; //Meters | The threshold for detection, any detection below this number is a candidate for a detection trigger.
+        public static final double rCRDistanceHysteresis = 0.003; //Meters | The hysteresis for detection, essentially threshold - hysteresis is needed for change from off to on and threshold + hysteresis is needed for change from on to off
 
         //Tolerances
         public static final double tRollerPosition = 0.1; //Meters //TODO
