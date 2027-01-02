@@ -153,11 +153,11 @@ public class Constants{
 
         //PID
         public static final double pPivotS = 4.75;
-        public static final double pPivotA = 0; //TODO
-        public static final double pPivotV = 0; //TODO
+        public static final double pPivotA = 0;
+        public static final double pPivotV = 0;
         public static final double pPivotG = 7.75;
         public static final double pPivotP = 3000;
-        public static final double pPivotI = 0; //TODO
+        public static final double pPivotI = 0;
         public static final double pPivotD = 400;
 
         public static final double pElevatorS = 6.25;
@@ -166,7 +166,7 @@ public class Constants{
         public static final double pElevatorG = 17.75;
         public static final double pElevatorP = 1500;
         public static final double pElevatorI = 0;
-        public static final double pElevatorD = 47.5;
+        public static final double pElevatorD = 50;
 
         public static final double pElevatorS1 = 6.25;
         public static final double pElevatorA1 = 0;
@@ -189,9 +189,9 @@ public class Constants{
         public static final double mmPivotkA = 0; //TODO
         public static final double mmPivotkV = 0; //TODO
 
-        public static final double mmElevatorCruise = 0; //TODO 
-        public static final double mmElevatorkA = 0; //TODO
-        public static final double mmElevatorkV = 0; //TODO
+        public static final double mmElevatorCruise = 0; 
+        public static final double mmElevatorkA = 10;
+        public static final double mmElevatorkV = 0.05;
 
         public static final double mmWristCruise = 0; //TODO
         public static final double mmWristkA = 0; //TODO

@@ -6,6 +6,7 @@ import com.ctre.phoenix6.configs.Slot1Configs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.MotionMagicExpoTorqueCurrentFOC;
+import com.ctre.phoenix6.controls.PositionTorqueCurrentFOC;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
@@ -108,7 +109,7 @@ public class Arm extends SubsystemBase{
     }
 
     public void setPivotRotation(double Degrees){
-        MotionMagicExpoTorqueCurrentFOC control = new MotionMagicExpoTorqueCurrentFOC(Degrees / 360);
+        PositionTorqueCurrentFOC control = new PositionTorqueCurrentFOC(Degrees / 360);
         m_PivotLeader.setControl(control);
         m_PivotFollower.setControl(new Follower(Constants.sArm.dPivotLeader, MotorAlignmentValue.Aligned));
     }
@@ -120,7 +121,7 @@ public class Arm extends SubsystemBase{
     }
 
     public void setWristRotation(double Degrees){
-        MotionMagicExpoTorqueCurrentFOC control = new MotionMagicExpoTorqueCurrentFOC(Degrees / 360);
+        PositionTorqueCurrentFOC control = new PositionTorqueCurrentFOC(Degrees / 360);
         m_Wrist.setControl(control);
     }
 
